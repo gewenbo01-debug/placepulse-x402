@@ -91,7 +91,7 @@ export function buildPaymentRequiredBody({
                       },
                     }
                   : {
-                      bodyParams: {
+                      body: {
                         type: "object",
                         properties: {
                           locations: {
@@ -100,10 +100,11 @@ export function buildPaymentRequiredBody({
                             example: DEFAULT_SAMPLE_MATRIX,
                           },
                         },
+                        required: ["locations"],
                       },
                     }),
               },
-              required: ["method"],
+              required: method === "GET" ? ["method", "queryParams"] : ["method", "body"],
             },
             output: {
               type: "object",

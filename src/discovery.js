@@ -143,6 +143,8 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Zero-API-key local business & places search, Open-Meteo weather & US AQI, and Haversine geo-distance matrix via Base USDC (x402) and Streamable HTTP MCP.",
+      "x-guidance":
+        "Use FREE GET /api/sample/places, /api/sample/weather, or /api/preview first. Use PAID GET /api/places/search ($0.002), GET /api/weather/now ($0.002), or POST /api/geo/matrix ($0.002) via Base USDC x402 for live lookups.",
       contact: { name: "gewenbo.eth", url: PAYMENT_PORTAL },
     },
     servers: [{ url: baseUrl }],
@@ -170,13 +172,8 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           summary: "Local business & POI search ($0.002 Base USDC)",
           "x-payment-info": {
-            protocols: ["x402"],
-            pricingMode: "fixed",
-            price: "0.002",
-            currency: "USDC",
-            network: "eip155:8453",
-            payTo: PAY_TO_ADDRESS,
-            asset: BASE_USDC_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
           },
           parameters: [
             { name: "query", in: "query", required: true, schema: { type: "string", example: DEFAULT_SAMPLE_QUERY } },
@@ -196,13 +193,8 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         get: {
           summary: "Global current weather, 7-day forecast & US AQI ($0.002 Base USDC)",
           "x-payment-info": {
-            protocols: ["x402"],
-            pricingMode: "fixed",
-            price: "0.002",
-            currency: "USDC",
-            network: "eip155:8453",
-            payTo: PAY_TO_ADDRESS,
-            asset: BASE_USDC_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
           },
           parameters: [
             { name: "city", in: "query", required: false, schema: { type: "string", example: DEFAULT_SAMPLE_CITY } },
@@ -223,13 +215,8 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
         post: {
           summary: "Multi-city geocode, Haversine distance & timezone matrix ($0.002 Base USDC)",
           "x-payment-info": {
-            protocols: ["x402"],
-            pricingMode: "fixed",
-            price: "0.002",
-            currency: "USDC",
-            network: "eip155:8453",
-            payTo: PAY_TO_ADDRESS,
-            asset: BASE_USDC_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.002", currency: "USD" },
           },
           requestBody: {
             required: true,
