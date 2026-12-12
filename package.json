@@ -1,0 +1,28 @@
+{
+  "name": "placepulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key Local Business & Places Search, Open-Meteo Weather & Air Quality, and Geo-Distance Matrix API + MCP + $19 Geo Kit via x402 Base USDC.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "placepulse-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "x402",
+    "mcp",
+    "places-api",
+    "local-business-search",
+    "weather-api",
+    "geocoding",
+    "haversine",
+    "openstreetmap",
+    "open-meteo",
+    "base-usdc"
+  ],
+  "author": "Gewenbo <gewenbo84@gmail.com>",
+  "license": "MIT"
+}
