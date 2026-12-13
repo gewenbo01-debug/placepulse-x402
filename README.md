@@ -1,5 +1,7 @@
 # PlacePulse x402 · Global Places, Weather & Geo-Distance Matrix API
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-placepulse-x402-9c53ee0e/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-placepulse-x402-9c53ee0e)
+
 Zero-API-key local business & POI search (Photon + Nominatim OpenStreetMap), real-time weather/7-day forecast + US AQI (Open-Meteo), and multi-point Haversine distance/bearing/timezone matrix with SHA-256 audit receipts.
 
 ## Endpoints
